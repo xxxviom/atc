@@ -28,12 +28,16 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 30px}
 const D=[
 {id:"ojti",cd:"OJTi",ua:"OJTi memo",s:"Інструктаж, розбір, протоколи оцінювання (4 стор.)",p:["img/o1.png","img/o2.png","img/o3.png","img/o4.png"]},
 {id:"assessor",cd:"ASSR",ua:"Assesor memo",s:"Курс підготовки експертів, Додаток 3: розбір, інструктаж (2 стор.)",p:["img/s1.png","img/s2.png"]},
-{id:"coach",cd:"C-R",ua:"Coach - Radar",s:"Сектор CN/TCC: схема, повітряний простір, процедури УПР, щільність руху (3 стор.)",p:["img/c1.png","img/c2.png","img/c3.png"]}
+{id:"coach",cd:"C-R",ua:"Coach - Radar",s:"Сектор CN/TCC: схема, повітряний простір, процедури УПР, щільність руху (3 стор.)",p:["img/c1.png","img/c2.png","img/c3.png"]},
+{id:"cs",cd:"СК",ua:"Схема компетентності",s:"Київський РДЦ, видання 3.2: основний документ і додатки",sub:[
+ {d:"cs32",cd:"СК",ua:"Схема компетентності",s:"Київський РДЦ · KCA.UKBV-CS-3.2 · пошук по тексту"},
+ {d:"cs32_annex",cd:"ДОД",ua:"Додатки до Схеми компетентності",s:"Додатки A1–F: протоколи, бланки, реєстри · пошук по тексту"}]}
 ],$=s=>document.getElementById(s),m=$("m");
 const imgs=a=>`<p class="h">Торкніться сторінки, щоб збільшити / Tap a page to zoom</p>`+a.map(s=>`<div class="pg"><img src="${s}" loading="lazy" alt=""></div>`).join("");
 function route(){const h=location.hash.slice(1),c=D.find(x=>x.id===h);
  $("bk").href=c?"#":"index.html";$("bk").textContent=c?"‹ OJTI & Assesor":"‹ Меню";scrollTo(0,0);
- if(c){$("t").textContent=c.ua;document.title=c.ua;m.innerHTML=imgs(c.p)}
+ if(c&&c.sub){$("t").textContent=c.ua;document.title=c.ua;m.innerHTML=c.sub.map(x=>`<a class="it" href="pdfview.html?d=${x.d}"><span class="cd">${x.cd}</span><span><div class="t">${x.ua}</div><div class="s">${x.s}</div></span></a>`).join("")}
+ else if(c){$("t").textContent=c.ua;document.title=c.ua;m.innerHTML=imgs(c.p)}
  else{$("t").textContent="OJTI & Assesor";document.title="OJTI & Assesor";
   m.innerHTML=D.map(c=>`<a class="it" href="#${c.id}"><span class="cd">${c.cd}</span><span><div class="t">${c.ua}</div><div class="s">${c.s}</div></span></a>`).join("")}}
 m.onclick=e=>{const g=e.target.closest(".pg");if(g)g.classList.toggle("z")};
