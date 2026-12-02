@@ -38,6 +38,7 @@ jobs:
             --exclude='.git' --exclude='.github' --exclude='apk' --exclude='tools' \
             --exclude='sektory' --exclude='.well-known' --exclude='*.md' --exclude='.gitignore' \
             ./ apk/www/
+          printf '{"build":%s,"sha":"%s"}\n' "${{ github.run_number }}" "${{ github.sha }}" > apk/www/version.json
           du -sh apk/www
 
       - name: Залежності
@@ -99,5 +100,7 @@ jobs:
           gh release delete atc-latest --yes --cleanup-tag || true
           gh release create atc-latest dovidnyk-atc.apk \
             --title "Довідник ATC (APK)" \
-            --notes "Остання збірка Android-застосунку. Завантаж dovidnyk-atc.apk і встанови на телефоні." \
+            --notes "Остання збірка Android-застосунку. Завантаж dovidnyk-atc.apk і встанови на телефоні.
+
+build: ${{ github.run_number }}" \
             --latest --target "${{ github.sha }}"

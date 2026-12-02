@@ -8,7 +8,7 @@
 :root{--bg:#0b1722;--card:#16304a;--ink:#e8f0f7;--mut:#a7bccd;--acc:#6bb6f0;--line:#24435f;--red:#ef6a5b;--edge:#0f2a42;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:560px;margin:0 auto;padding:28px 24px 40px}
+main{max-width:560px;margin:0 auto;padding:28px 24px 120px}
 h1{font-size:26px;font-weight:700;margin:0 0 22px;letter-spacing:.2px;text-align:center}
 .t{font-weight:650;font-size:16.5px;line-height:1.25;letter-spacing:.1px}.s{font-size:13.5px;line-height:1.35;color:var(--mut);margin-top:3px}
 
@@ -42,7 +42,19 @@ setTimeout(function(){e.classList.add("off");setTimeout(function(){e.remove()},5
 <a class="m" href="airports.html"><span class="ic">ICAO</span><span><div class="t">ICAO airport code</div><div class="s">Пошук кодів аеропортів</div></span></a>
 <a class="m" href="aircraft.html"><span class="ic" style="font-size:24px">✈</span><span><div class="t">База ПС</div><div class="s">Пошук типу ПС: характеристики, фото (Wikipedia)</div></span></a>
 </main>
+<button id="ib" type="button" aria-label="Інформація"><i></i><b>i</b><u></u></button>
+<div id="ip" hidden><div class="ipb" role="dialog" aria-modal="true" aria-labelledby="ipt">
+<h2 id="ipt">Інформація</h2>
+<p class="ipl">Побажання та помилки:<br><a href="mailto:xxxviom@gmail.com">xxxviom@gmail.com</a></p>
+<p class="ipl" id="iv">Версія: …</p>
+<button class="r" id="ic" type="button"><span>Перевірити оновлення</span></button>
+<p class="ipl" id="ist" hidden></p>
+<a class="m" id="idl" hidden target="_blank" rel="noopener"><span>Завантажити й встановити</span></a>
+<label class="ipl sw2"><input type="checkbox" id="in"><span>Сповіщати про нову версію</span></label>
+<button class="r" id="ix" type="button"><span>Закрити</span></button>
+</div></div>
 <script src="ui.js"></script>
+<script src="info.js"></script>
 <script src="music.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body></html>
