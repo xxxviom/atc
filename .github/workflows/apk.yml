@@ -100,7 +100,5 @@ jobs:
           gh release delete atc-latest --yes --cleanup-tag || true
           gh release create atc-latest dovidnyk-atc.apk \
             --title "Довідник ATC (APK)" \
-            --notes "Остання збірка Android-застосунку. Завантаж dovidnyk-atc.apk і встанови на телефоні.
-
-build: ${{ github.run_number }}" \
+            --notes "Остання збірка Android-застосунку. Завантаж dovidnyk-atc.apk і встанови на телефоні. build: ${{ github.run_number }}" \
             --latest --target "${{ github.sha }}"
